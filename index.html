@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gutshof Baumbach – Ferien auf dem Lande seit 1680</title>
+  <meta name="description" content="Historische Hofanlage im Hessischen Bergland • 8 geräumige Ferienwohnungen & -häuser (45–155 m²) • Lagerfeuer, Reiten, Holzofen-Pizza, Kleintiere, Natur pur – ideal für Familien & Gruppen."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #f9f7f2;
+      --color-text: #2d2d2d;
+      --color-accent: #a6523c;     /* terracotta */
+      --color-green: #2e4a38;      /* forest */
+      --color-gold: #d4b57e;
+      --color-light: #ffffff;
+      --transition: all 0.4s ease;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; }
+    a { color: var(--color-accent); text-decoration: none; transition: var(--transition); }
+    a:hover { color: var(--color-green); }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(249,247,242,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(46,74,56,0.1);
+      transition: var(--transition);
+    }
+    header.scrolled { background: rgba(249,247,242,0.98); box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+    nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-green);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+    }
+    .nav-links a { font-size: 1.05rem; }
+
+    #hero {
+      height: 100vh;
+      min-height: 720px;
+      background: linear-gradient(rgba(46,74,56,0.38), rgba(46,74,56,0.55)),
+                  url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2400&q=80') center/cover no-repeat;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    #hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.4));
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 5%;
+    }
+    .hero-content h1 {
+      font-size: clamp(3.2rem, 8vw, 6.8rem);
+      margin-bottom: 1.4rem;
+      line-height: 1.05;
+    }
+    .hero-content p {
+      font-size: 1.35rem;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.95;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--color-accent);
+      color: white;
+      padding: 1rem 2.3rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: 0.6rem;
+      transition: var(--transition);
+      box-shadow: 0 6px 20px rgba(166,82,60,0.28);
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(166,82,60,0.4); background: #8f4230; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+    .btn-outline:hover { background: white; color: var(--color-accent); }
+
+    section {
+      padding: 9rem 5% 7rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-size: 3.4rem;
+      text-align: center;
+      margin-bottom: 3.5rem;
+      color: var(--color-green);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2.2rem;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+      transition: var(--transition);
+    }
+    .feature-card:hover { transform: translateY(-12px); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+    .feature-card h3 { font-size: 1.6rem; margin: 1.2rem 0 0.9rem; color: var(--color-green); }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.4rem;
+    }
+    .gallery img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.6s ease;
+    }
+    .gallery img:hover { transform: scale(1.06); }
+
+    form {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.4rem;
+    }
+    input, textarea {
+      padding: 1rem 1.4rem;
+      border: 1px solid #d1c9b8;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1.05rem;
+    }
+    button[type="submit"] {
+      background: var(--color-green);
+      color: white;
+      border: none;
+      padding: 1.2rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    button[type="submit"]:hover { background: #1e3528; transform: translateY(-2px); }
+
+    footer {
+      background: var(--color-green);
+      color: white;
+      text-align: center;
+      padding: 4rem 5% 2rem;
+    }
+    footer a { color: var(--color-gold); }
+
+    @media (max-width: 768px) {
+      .nav-links { gap: 1.4rem; font-size: 0.95rem; }
+      h2 { font-size: 2.6rem; }
+      section { padding: 6rem 4% 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <nav>
+      <div class="logo">Gutshof Baumbach</div>
+      <div class="nav-links">
+        <a href="#unterkuenfte">Unterkünfte</a>
+        <a href="#erlebnisse">Erlebnisse</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <div class="hero-content">
+      <h1>Ferien auf dem Lande<br>seit dem 17. Jahrhundert</h1>
+      <p>Historischer Gutshof im Hessischen Bergland • 8 geräumige Ferienwohnungen & Häuser (45–155 m²) • Lagerfeuer, Reiten, Holzofen-Pizza, Kleintiere, Natur & Ruhe pur</p>
+      <div>
+        <a href="#kontakt" class="btn">Jetzt anfragen</a>
+        <a href="#unterkuenfte" class="btn btn-outline">Unterkünfte entdecken</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="highlights">
+    <h2>Was uns besonders macht</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h3>Historische Hofanlage</h3>
+        <p>Seit dem 17. Jahrhundert – liebevoll restauriert mit viel Charme und modernem Komfort (3–4 Sterne DTV).</p>
+      </div>
+      <div class="feature-card">
+        <h3>Natur & Tiere</h3>
+        <p>Kleintiergarten, Pferde zum Reiten, Obstwiesen, Weiden und jede Menge Platz zum Entdecken – besonders für Kinder.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Holzofen-Pizza & Lagerfeuer</h3>
+        <p>Gemeinsam Pizza backen, abends am Feuer sitzen, Heuboden-Abenteuer – echte Land-Erlebnisse.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Klimafreundlich</h3>
+        <p>Eigene Solaranlage + Hackschnitzel-Heizung – nachhaltig und behaglich warm.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Ideal für Gruppen</h3>
+        <p>Große Gemeinschaftsscheune mit Aufenthaltsraum, Essbereich & Seminarraum – bis ca. 56 Personen.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Alles inklusive</h3>
+        <p>Bettwäsche, Handtücher, Ofenholz, Endreinigung & Nebenkosten bereits im Preis enthalten.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="unterkuenfte">
+    <h2>Unsere Unterkünfte</h2>
+    <p style="text-align:center; max-width:800px; margin:0 auto 3rem; font-size:1.2rem;">
+      Acht individuelle Ferienwohnungen & Ferienhäuser zwischen 45 und 155 m² – alle vollständig ausgestattet, viele mit historischem Fachwerk-Charme.
+    </p>
+    <div class="gallery">
+      <!-- Platzhalter-Bilder – in echt durch eigene Fotos ersetzen -->
+      <img src="https://gutshof-baumbach.de/wp-content/uploads/2022/03/JGS_35_210623_00527_1350px-705x369.jpg" alt="Gemütliches Wohnzimmer mit Balken" loading="lazy">
+      <img src="https://gutshof-baumbach.de/wp-content/uploads/2022/03/JGS_14_210621_90173_1350px-705x369.jpg" alt="Schlafzimmer im Landhausstil" loading="lazy">
+      <img src="https://gutshof-baumbach.de/wp-content/uploads/2022/03/JGS_31_210828_03282_1350px-705x369.jpg" alt="Moderne Küche im historischen Gebäude" loading="lazy">
+      <img src="https://gutshof-baumbach.de/wp-content/uploads/2022/03/JGS_25_210906_04574_1350px-705x369.jpg" alt="Ausblick vom Balkon auf Wiesen" loading="lazy">
+      <img src="https://gutshof-baumbach.de/wp-content/uploads/2022/09/444_GutshofBaumbach2021_LotteOstermann_1350px-705x369.jpg" alt="Ausblick vom Balkon auf Wiesen" loading="lazy">
+      <img src="https://gutshof-baumbach.de/wp-content/uploads/2022/03/JGS_21_210902_03621_1350px-705x369.jpg" alt="Ausblick vom Balkon auf Wiesen" loading="lazy">
+    </div>
+  </section>
+
+  <section id="erlebnisse" style="background:#2e4a38; color:white;">
+    <h2 style="color:#d4b57e;">Unsere schönsten Momente</h2>
+    <div class="features" style="color:#f0ede5;">
+      <div class="feature-card" style="background:rgba(255,255,255,0.1); border:none; color:inherit;">
+        <h3 style="color:#d4b57e;">Pizza backen</h3>
+        <p>Im original Holzofen – gemeinsam Teig kneten, belegen und genießen.</p>
+      </div>
+      <div class="feature-card" style="background:rgba(255,255,255,0.1); border:none; color:inherit;">
+        <h3 style="color:#d4b57e;">Lagerfeuerabende</h3>
+        <p>Stockbrot, Geschichten erzählen, Sterne schauen – unvergesslich.</p>
+      </div>
+      <div class="feature-card" style="background:rgba(255,255,255,0.1); border:none; color:inherit;">
+        <h3 style="color:#d4b57e;">Reiten & Tiere</h3>
+        <p>Pferde streicheln, Ponys reiten, Kaninchen & Katzen besuchen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <h2>Kontakt & Anfrage</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Name" required>
+      <input type="email" placeholder="E-Mail" required>
+      <input type="tel" placeholder="Telefon">
+      <input type="text" placeholder="Anreise (tt.mm.jjjj)">
+      <input type="text" placeholder="Abreise (tt.mm.jjjj)">
+      <input type="number" placeholder="Anzahl Personen" min="1">
+      <textarea placeholder="Ihre Nachricht / gewünschte Unterkunft" rows="5" required></textarea>
+      <button type="submit">Anfrage senden</button>
+    </form>
+
+    <div style="text-align:center; margin-top:4rem; font-size:1.1rem;">
+      <p>Werner Martin & Christiane Jahn<br>Gutsstraße 8 • 36214 Nentershausen</p>
+      <p>☎ <a href="tel:+496627553"> 6627 553.</a>  ✉ <a href="mailto:mail@gutshof-baumbach.de">mail@gutshof-baumbach.de</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Gutshof Baumbach – Ferien auf dem Lande<br>
+    <small><a href="#">Impressum</a> • <a href="#">Datenschutz</a></small></p>
+  </footer>
+
+  <script>
+    // Sticky Header + Scroll-Effekt
+    window.addEventListener('scroll', () => {
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 100);
+    });
+
+    // Einfaches Form-Feedback (Demo – in echt per Formspree/Netlify o.Ä. ersetzen)
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Vielen Dank für Ihre Anfrage! Wir melden uns schnellstmöglich bei Ihnen.');
+      e.target.reset();
+    });
+
+    // Smooth Scroll für Anker-Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
